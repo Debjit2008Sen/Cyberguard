@@ -1,0 +1,1271 @@
+
+/* =================================
+   CYBERGUARD - MAIN STYLESHEET
+   ================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --background: #070b12;
+    --surface: #101923;
+    --surface-light: #15232e;
+    --primary: #00f5a0;
+    --secondary: #00c8ff;
+    --text: #eaf5f2;
+    --muted: #91a5a4;
+    --border: rgba(0, 245, 160, 0.18);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.7;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    width: 100%;
+    min-height: 80px;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(7, 11, 18, 0.95);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+}
+
+.navbar h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+.navbar h1 span {
+    color: var(--primary);
+}
+
+.navbar nav {
+    display: flex;
+    gap: 28px;
+}
+
+.navbar nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: var(--primary);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 85vh;
+    padding: 120px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    background:
+        radial-gradient(circle at 80% 40%,
+        rgba(0, 245, 160, 0.12), transparent 35%),
+        linear-gradient(135deg, #070b12, #0b1720);
+}
+
+.tagline {
+    color: var(--primary);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.hero h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(32px, 5vw, 65px);
+    line-height: 1.25;
+    max-width: 900px;
+}
+
+.hero h2 span {
+    display: block;
+    color: var(--primary);
+}
+
+.hero > p:not(.tagline) {
+    max-width: 600px;
+    color: var(--muted);
+    margin: 25px 0;
+    font-size: 16px;
+}
+
+.explore-btn {
+    display: inline-block;
+    padding: 13px 27px;
+    border: 1px solid var(--primary);
+    border-radius: 4px;
+    color: var(--primary);
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.explore-btn:hover {
+    background: var(--primary);
+    color: #07110e;
+    box-shadow: 0 0 25px rgba(0, 245, 160, 0.35);
+}
+
+/* CONTENT SECTIONS */
+
+main section:not(.hero) {
+    padding: 90px 10%;
+    border-top: 1px solid var(--border);
+    min-height: 300px;
+}
+
+main section:not(.hero) h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--primary);
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+main section:not(.hero) p {
+    color: var(--muted);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 25px;
+    text-align: center;
+    background: #05080d;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navbar nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 90px 7%;
+        min-height: 75vh;
+    }
+
+    main section:not(.hero) {
+        padding: 65px 7%;
+    }
+}
+/* ENCRYPTION LAB */
+
+.tools-section {
+    text-align: center;
+}
+
+.tool-card {
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 30px;
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.tool-card h3 {
+    color: var(--primary);
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 25px;
+}
+
+.tool-card label {
+    display: block;
+    margin: 15px 0 8px;
+    color: var(--muted);
+}
+
+.tool-card textarea,
+.tool-card input {
+    width: 100%;
+    padding: 14px;
+    background: #080f17;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: white;
+    font-family: 'Inter', sans-serif;
+}
+
+.tool-card textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.tool-buttons {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.tool-buttons button {
+    padding: 12px 22px;
+    background: transparent;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.tool-buttons button:hover {
+    background: var(--primary);
+    color: #07110e;
+}
+
+#output {
+    min-height: 65px;
+    padding: 15px;
+    background: #080f17;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+}
+
+.notice {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* PASSWORD STRENGTH ANALYZER */
+
+.password-meter {
+    width: 100%;
+    height: 10px;
+    background: #26343c;
+    border-radius: 20px;
+    margin: 20px 0 12px;
+    overflow: hidden;
+}
+
+#strengthBar {
+    width: 0%;
+    height: 100%;
+    background: var(--primary);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+#strengthText {
+    color: var(--primary);
+    margin-bottom: 10px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+}
+
+#passwordFeedback {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =====================================
+   CYBERGUARD - THREAT ANALYTICS
+===================================== */
+
+.threats-section {
+    padding: 100px 8%;
+    background: #080f18;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 55px;
+}
+
+.section-heading h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.4rem;
+    margin: 15px 0;
+    color: #eaf5f2;
+}
+
+.section-heading h2 span {
+    color: #00f5a0;
+}
+
+.section-heading > p:last-child {
+    color: #91a5a4;
+    line-height: 1.7;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.stat-card {
+    background: linear-gradient(145deg, #101923, #0c151e);
+    border: 1px solid rgba(0, 245, 160, 0.2);
+    border-radius: 14px;
+    padding: 30px;
+    transition: 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-7px);
+    border-color: #00f5a0;
+    box-shadow: 0 10px 30px rgba(0, 245, 160, 0.08);
+}
+
+.stat-label {
+    color: #00c8ff;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.stat-card h3 {
+    color: #00f5a0;
+    font-family: 'Orbitron', sans-serif;
+    margin: 20px 0 12px;
+    font-size: 1.25rem;
+}
+
+.stat-card p {
+    color: #91a5a4;
+    line-height: 1.7;
+}
+
+.stat-tag {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 8px 12px;
+    border: 1px solid rgba(0, 245, 160, 0.3);
+    border-radius: 5px;
+    color: #00f5a0;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+}
+
+.research-panel {
+    margin-top: 45px;
+    padding: 40px;
+    border-radius: 14px;
+    background: #101923;
+    border: 1px solid rgba(0, 200, 255, 0.2);
+}
+
+.research-panel h3 {
+    color: #eaf5f2;
+    font-family: 'Orbitron', sans-serif;
+    margin: 15px 0;
+}
+
+.research-panel p:not(.tagline) {
+    color: #91a5a4;
+    line-height: 1.8;
+}
+
+/* Responsive layout */
+
+@media (max-width: 850px) {
+    .analytics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .threats-section {
+        padding: 70px 6%;
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 1.7rem;
+    }
+
+    .research-panel {
+        padding: 25px;
+    }
+}
+
+/* CYBERGUARD DATA CHART */
+
+.data-dashboard {
+    margin-top: 45px;
+}
+
+.dashboard-heading {
+    margin-bottom: 25px;
+}
+
+.dashboard-heading h3 {
+    color: #00f5a0;
+    font-family: 'Orbitron', sans-serif;
+    margin: 15px 0;
+}
+
+.dashboard-heading p:not(.tagline) {
+    color: #91a5a4;
+    line-height: 1.7;
+}
+
+.chart-card {
+    background: #101923;
+    border: 1px solid rgba(0, 245, 160, 0.2);
+    border-radius: 14px;
+    padding: 25px;
+    margin-top: 25px;
+}
+
+.chart-card h4 {
+    color: #eaf5f2;
+    margin-bottom: 25px;
+}
+
+#breachChart {
+    width: 100%;
+    height: 320px;
+    display: block;
+}
+
+.chart-note,
+.source-reference {
+    color: #91a5a4;
+    font-size: 0.8rem;
+    line-height: 1.7;
+    margin-top: 20px;
+}
+
+.research-source {
+    margin-top: 25px;
+    padding: 25px;
+    background: #101923;
+    border: 1px solid rgba(0, 200, 255, 0.2);
+    border-radius: 12px;
+}
+
+.research-source h4 {
+    color: #00c8ff;
+    margin-bottom: 12px;
+}
+
+.research-source p {
+    color: #91a5a4;
+    line-height: 1.7;
+}
+
+/* RESEARCH INSIGHT CARDS */
+
+.insight-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.insight-card {
+    padding: 25px;
+    background: #101923;
+    border: 1px solid rgba(0, 245, 160, 0.2);
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.insight-card:hover {
+    border-color: #00f5a0;
+    transform: translateY(-5px);
+}
+
+.insight-number {
+    display: block;
+    color: #00f5a0;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.insight-card h4 {
+    color: #eaf5f2;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+}
+
+.insight-card p {
+    color: #91a5a4;
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+.analysis-note {
+    margin-top: 25px;
+    padding: 25px;
+    background: #101923;
+    border-left: 3px solid #00c8ff;
+    border-radius: 8px;
+}
+
+.analysis-note h4 {
+    color: #00c8ff;
+    margin-bottom: 12px;
+}
+
+.analysis-note p {
+    color: #91a5a4;
+    line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+    .insight-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* =====================================
+   CYBERGUARD - PHISHING SECTION
+===================================== */
+
+#phishing {
+    position: relative;
+    padding: 80px 8%;
+}
+
+#phishing .research-panel {
+    margin-bottom: 30px;
+    border-color: rgba(0, 200, 255, 0.25);
+}
+
+#phishing .analytics-grid {
+    margin-top: 30px;
+}
+
+#phishing .stat-card {
+    min-height: 230px;
+    transition: all 0.3s ease;
+}
+
+#phishing .stat-card:hover {
+    transform: translateY(-6px);
+    border-color: #00c8ff;
+    box-shadow: 0 8px 25px rgba(0, 200, 255, 0.12);
+}
+
+#phishing .stat-card h3 {
+    color: #00c8ff;
+    font-family: 'Orbitron', sans-serif;
+    margin: 15px 0;
+}
+
+#phishing .stat-tag {
+    color: #00c8ff;
+    border-color: rgba(0, 200, 255, 0.3);
+}
+/* =====================================
+   CYBERGUARD - PHISHING CHART
+===================================== */
+
+#phishing .chart-card {
+    margin-top: 30px;
+    background: #101923;
+    border: 1px solid rgba(0, 200, 255, 0.25);
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0, 200, 255, 0.05);
+}
+
+#phishing .chart-card h4 {
+    color: #00c8ff;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 25px;
+}
+
+#phishing #phishingChart {
+    width: 100%;
+    height: 320px;
+    display: block;
+}
+
+/* CYBERGUARD - RANSOMWARE SECTION */
+
+#ransomware {
+    position: relative;
+    padding: 80px 8%;
+}
+
+#ransomware .research-panel {
+    margin-bottom: 30px;
+    border-color: rgba(0, 245, 160, 0.25);
+}
+
+#ransomware .analytics-grid {
+    margin-top: 30px;
+}
+
+#ransomware .stat-card {
+    min-height: 230px;
+    transition: all 0.3s ease;
+}
+
+#ransomware .stat-card:hover {
+    transform: translateY(-6px);
+    border-color: #00f5a0;
+}
+
+#ransomware .stat-card h3 {
+    color: #00f5a0;
+    font-family: 'Orbitron', sans-serif;
+    margin: 15px 0;
+}
+
+#ransomware .stat-tag {
+    color: #00f5a0;
+    border-color: rgba(0, 245, 160, 0.3);
+}
+
+
+
+/* PHISHING CHART DISPLAY */
+
+#phishing #phishingChart {
+    width: 100%;
+    height: 320px;
+    display: block;
+}
+
+/* RANSOMWARE RESEARCH ANALYSIS */
+
+#ransomware .research-panel {
+    margin-top: 30px;
+    padding: 28px;
+    border: 1px solid rgba(0, 245, 160, 0.25);
+    border-radius: 14px;
+    background: #101923;
+}
+
+#ransomware .research-panel h3 {
+    color: #00f5a0;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 20px;
+}
+
+#ransomware .research-panel p {
+    color: #c5d5d2;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+#ransomware .analysis-highlight {
+    margin-top: 25px;
+    padding: 20px;
+    border-left: 4px solid #00c8ff;
+    background: rgba(0, 200, 255, 0.06);
+    border-radius: 8px;
+}
+
+#ransomware .analysis-highlight h4 {
+    color: #00c8ff;
+    margin-bottom: 12px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+#ransomware .research-source {
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(0, 245, 160, 0.18);
+}
+
+/* ENCRYPTION RESEARCH LAB */
+
+#encryption {
+    position: relative;
+    padding: 80px 8%;
+}
+
+#encryption .research-panel {
+    margin-top: 30px;
+    padding: 28px;
+    background: #101923;
+    border: 1px solid rgba(0, 200, 255, 0.25);
+    border-radius: 14px;
+}
+
+#encryption .research-panel h3 {
+    color: #00c8ff;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 20px;
+}
+
+#encryption .research-panel p {
+    color: #c5d5d2;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+/* ENCRYPTION CARDS SPACING */
+
+#encryption .analytics-grid {
+    margin-top: 40px;
+    gap: 25px;
+}
+
+#encryption .research-panel {
+    margin-bottom: 35px;
+}
+
+/* ENCRYPTION COMPARISON SPACING */
+
+#encryption .comparison-panel {
+    margin-top: 45px;
+}
+
+#encryption .analytics-grid {
+    margin-bottom: 35px;
+}
+
+#encryption .comparison-panel table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 12px;
+}
+
+#encryption .comparison-panel th,
+#encryption .comparison-panel td {
+    padding: 14px;
+    text-align: left;
+    line-height: 1.6;
+}
+
+#encryption .comparison-panel th {
+    color: #00c8ff;
+}
+
+#encryption .comparison-panel td {
+    color: #c5d5d2;
+}
+/* ENCRYPTION PROCESS DIAGRAM */
+
+#encryption .encryption-process {
+    margin-top: 45px;
+    padding: 30px;
+    text-align: center;
+}
+
+#encryption .encryption-process h3 {
+    color: #00c8ff;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 30px;
+}
+
+#encryption .process-step {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 18px;
+    background: #15232e;
+    border: 1px solid rgba(0, 200, 255, 0.25);
+    border-radius: 12px;
+}
+
+#encryption .process-step span {
+    color: #00c8ff;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+#encryption .process-step h4 {
+    color: #00f5a0;
+    margin: 10px 0;
+    font-family: 'Orbitron', sans-serif;
+}
+
+#encryption .process-step p {
+    color: #c5d5d2;
+    line-height: 1.6;
+    margin: 0;
+}
+
+#encryption .process-arrow {
+    color: #00c8ff;
+    font-size: 25px;
+    margin: 10px 0;
+}
+/* REAL-WORLD ENCRYPTION APPLICATIONS */
+
+#encryption .real-world-encryption {
+    margin-top: 40px;
+    padding: 28px;
+}
+
+#encryption .real-world-encryption h3 {
+    color: #00c8ff;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 25px;
+}
+
+#encryption .real-world-encryption .analytics-grid {
+    margin-top: 20px;
+    gap: 25px;
+}
+
+#encryption .real-world-encryption .stat-card {
+    min-height: 220px;
+}
+
+#encryption .real-world-encryption .stat-card h3 {
+    color: #00f5a0;
+    margin: 15px 0;
+}
+/* ENCRYPTION KEY RESEARCH FINDINGS */
+
+#encryption .encryption-findings {
+    margin-top: 40px;
+    padding: 28px;
+}
+
+#encryption .encryption-findings h3 {
+    color: #00c8ff;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 25px;
+}
+
+#encryption .encryption-findings .analysis-highlight {
+    margin-top: 18px;
+    padding: 20px;
+    border-left: 4px solid #00c8ff;
+    background: rgba(0, 200, 255, 0.06);
+    border-radius: 8px;
+}
+
+#encryption .encryption-findings .analysis-highlight h4 {
+    color: #00f5a0;
+    margin-bottom: 10px;
+}
+
+#encryption .encryption-findings .analysis-highlight p {
+    color: #c5d5d2;
+    line-height: 1.7;
+}
+
+#encryption .encryption-findings .research-source {
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(0, 245, 160, 0.18);
+}
+/* HTTPS & TLS SECURITY SECTION */
+
+#https-security {
+    position: relative;
+    padding: 80px 8%;
+}
+
+#https-security .research-panel {
+    margin-top: 30px;
+    margin-bottom: 35px;
+    padding: 28px;
+    background: #101923;
+    border: 1px solid rgba(0, 200, 255, 0.25);
+    border-radius: 14px;
+}
+
+#https-security .research-panel h3 {
+    color: #00c8ff;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 20px;
+}
+
+#https-security .research-panel p {
+    color: #c5d5d2;
+    line-height: 1.8;
+}
+
+#https-security .analytics-grid {
+    margin-top: 30px;
+    gap: 25px;
+}
+
+#https-security .stat-card {
+    min-height: 220px;
+}
+
+#https-security .stat-card h3 {
+    color: #00c8ff;
+    font-family: 'Orbitron', sans-serif;
+    margin: 15px 0;
+}/* END-TO-END ENCRYPTION SECTION */
+
+#e2ee {
+    position: relative;
+    padding: 80px 8%;
+}
+
+#e2ee .research-panel {
+    margin-top: 30px;
+    margin-bottom: 35px;
+    padding: 28px;
+    background: #101923;
+    border: 1px solid rgba(0, 245, 160, 0.25);
+    border-radius: 14px;
+}
+
+#e2ee .research-panel h3 {
+    color: #00f5a0;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 20px;
+}
+
+#e2ee .research-panel p {
+    color: #c5d5d2;
+    line-height: 1.8;
+}
+
+#e2ee .analytics-grid {
+    margin-top: 30px;
+    gap: 25px;
+}
+
+#e2ee .stat-card {
+    min-height: 220px;
+}
+
+#e2ee .stat-card h3 {
+    color: #00f5a0;
+    font-family: 'Orbitron', sans-serif;
+    margin: 15px 0;
+}
+/* PASSWORD SECURITY SECTION */
+
+#password-security {
+    padding: 80px 8%;
+}
+
+#password-security .research-panel {
+    margin: 30px 0;
+    padding: 28px;
+    background: #101923;
+    border: 1px solid rgba(0, 245, 160, 0.25);
+    border-radius: 14px;
+}
+
+#password-security .research-panel h3,
+#password-security .stat-card h3 {
+    color: #00f5a0;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 15px;
+}
+
+#password-security .research-panel p {
+    color: #c5d5d2;
+    line-height: 1.8;
+}
+
+#password-security .analytics-grid {
+    gap: 25px;
+    margin-top: 30px;
+}
+
+#password-security .stat-card {
+    min-height: 210px;
+}
+/* HUMAN ERROR SECTION */
+
+#human-error {
+    padding: 80px 8%;
+}
+
+#human-error .research-panel {
+    margin: 30px 0;
+    padding: 28px;
+    background: #101923;
+    border: 1px solid rgba(0, 200, 255, 0.25);
+    border-radius: 14px;
+}
+
+#human-error .research-panel h3,
+#human-error .stat-card h3 {
+    color: #00c8ff;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 15px;
+}
+
+#human-error .research-panel p {
+    color: #c5d5d2;
+    line-height: 1.8;
+}
+
+#human-error .analytics-grid {
+    gap: 25px;
+    margin-top: 30px;
+}
+
+#human-error .stat-card {
+    min-height: 210px;
+}
+/* CYBERSECURITY BEST PRACTICES */
+
+#best-practices {
+    padding: 80px 8%;
+}
+
+#best-practices .analytics-grid {
+    margin-top: 30px;
+    gap: 25px;
+}
+
+#best-practices .stat-card {
+    min-height: 200px;
+    transition: all 0.3s ease;
+}
+
+#best-practices .stat-card:hover {
+    transform: translateY(-5px);
+    border-color: #00f5a0;
+}
+
+#best-practices .stat-card h3 {
+    color: #00f5a0;
+    font-family: 'Orbitron', sans-serif;
+    margin: 15px 0;
+}
+/* CYBERGUARD - QUIZ DESIGN */
+.quiz-card {
+    margin-top: 35px;
+    padding: 30px;
+}
+
+.quiz-card > h3 {
+    color: #00c8ff;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 15px;
+}
+
+.quiz-card > p {
+    color: #91a5a4;
+    margin-bottom: 25px;
+}
+
+.quiz-question {
+    margin-bottom: 25px;
+    padding: 20px;
+    background: #15232e;
+    border: 1px solid rgba(0, 200, 255, 0.2);
+    border-radius: 10px;
+}
+
+.quiz-question h4 {
+    color: #00f5a0;
+    margin-bottom: 15px;
+}
+
+.quiz-question label {
+    display: block;
+    color: #c5d5d2;
+    margin: 12px 0;
+    cursor: pointer;
+}
+
+.quiz-question input {
+    margin-right: 10px;
+    accent-color: #00f5a0;
+}
+
+#checkQuiz {
+    padding: 13px 25px;
+    background: #00f5a0;
+    color: #070b12;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#quizResult {
+    margin-top: 20px;
+    color: #00c8ff;
+}
+/* QUIZ QUESTION ALIGNMENT FIX */
+.quiz-question {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.quiz-question h4 {
+    order: 1;
+    width: 100%;
+}
+
+.quiz-question label {
+    order: 2;
+    width: 100%;
+    text-align: left;
+}
+/* RESEARCH CONCLUSION & FUTURE SCOPE */
+
+#conclusion {
+    padding: 80px 8%;
+}
+
+#conclusion .research-panel {
+    margin: 30px 0;
+    padding: 28px;
+    background: #101923;
+    border: 1px solid rgba(0, 200, 255, 0.25);
+    border-radius: 14px;
+}
+
+#conclusion .research-panel h3 {
+    color: #00c8ff;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 20px;
+}
+
+#conclusion .research-panel p {
+    color: #c5d5d2;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+#conclusion .analytics-grid {
+    margin-top: 25px;
+    gap: 25px;
+}
+
+#conclusion .stat-card {
+    min-height: 210px;
+}
+
+#conclusion .stat-card h3 {
+    color: #00f5a0;
+    font-family: 'Orbitron', sans-serif;
+    margin: 15px 0;
+}
+/* REFERENCES & BIBLIOGRAPHY */
+
+#references {
+    padding: 80px 8%;
+}
+
+#references .research-panel {
+    margin: 25px 0;
+    padding: 28px;
+    background: #101923;
+    border: 1px solid rgba(0, 200, 255, 0.25);
+    border-radius: 14px;
+}
+
+#references .research-panel h3 {
+    color: #00c8ff;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 20px;
+}
+
+#references ul {
+    padding-left: 22px;
+}
+
+#references li {
+    color: #c5d5d2;
+    line-height: 1.9;
+    margin-bottom: 12px;
+}
+
+#references .chart-note {
+    margin-top: 25px;
+    line-height: 1.7;
+}
+/* CYBERGUARD INTRO SCREEN */
+
+#introScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #070b12;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    animation: introFadeOut 2.5s ease forwards;
+}
+
+.intro-content h1 {
+    color: #00f5a0;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 42px;
+    letter-spacing: 5px;
+    animation: introAppear 0.8s ease;
+}
+
+.intro-content p {
+    color: #eaf5f2;
+    letter-spacing: 4px;
+    margin-top: 18px;
+    font-size: 15px;
+}
+
+.intro-content p span {
+    color: #00c8ff;
+    font-weight: bold;
+}
+
+.intro-content small {
+    display: block;
+    color: #91a5a4;
+    margin-top: 18px;
+    letter-spacing: 2px;
+}
+
+@keyframes introAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes introFadeOut {
+    0%, 70% {
+        opacity: 1;
+        visibility: visible;
+    }
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
